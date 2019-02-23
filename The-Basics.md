@@ -16,10 +16,33 @@ The addition of a proxy, if required to access the endpoint, can be set to use t
 .Proxy("https://address.of.proxy.server")
 .Proxy("https://address.of.proxy.server", username, password)
 ```
-The user can set the base URL and the port for the request:
+The user can set the base URL and the port for the request. We can also set the Uri for the endpoint itself - although this is more usual to set this within the WhenContext (see later):
 ```
 .Host("http://address.of.host")
 .Port(portnumber)
+.Uri("route/to/end/point")
+```
+Most, if not all HTTP requests have a header attached. These are simple to add, either one by one or in a dictionary:
+```
+.Header("name", "value")
+.Header(headerDictionary)
+```
+Certain requests, especially GET requests, can have query parameters appended to the end of the request that allow the user to pass parameters to queries on the server. These can be added individually or as a dictionary.
+```
+.QueryParameter("key", "value")
+.QueryParameters(queryDictionary)
 ```
 
-… to be completed today (23/02/2019)
+With a POST, PATCH or PUT we are often in a position where we send a body for the request. We can set this by sending the body as a string, or by passing an object that will be converted to JSON.
+```
+.Body("{body: request}")
+.Body<MyObject>(objectInstance)
+```
+Adding cookies to the request is also easy … as is adding a file to the request.
+```
+.Cookie("name", "value")
+.Cookies(cookieDictionary)
+.File(fileName, contentDispositionName, contentType, content)
+```
+
+... to be completed by 25/02/2019
