@@ -22,13 +22,6 @@ The user can set the base URL and the port for the request. We can also set the 
 .Port(portnumber)
 .Uri("route/to/end/point")
 ```
-Many HTTP endpoints contain parameter values within their path, such as IDs of target entities to which the call applies. RESTore contains the PathParameter method to change the values within the path.
-```
-.PathParameter("id", "value")
-.PathParameter(pathDictionary)
-
-e.g., a path /api/v1/company/{id}/details => /api/v1/company/317/details.
-```
 Most, if not all HTTP requests have a header attached. These are simple to add, either one by one or in a dictionary:
 ```
 .Header("name", "value")
