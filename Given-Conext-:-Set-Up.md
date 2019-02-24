@@ -22,15 +22,27 @@ The user can set the base URL and the port for the request. We can also set the 
 .Port(portnumber)
 .Uri("route/to/end/point")
 ```
+Many HTTP endpoints contain parameter values within their path, such as IDs of target entities to which the call applies. RESTore contains the PathParameter method to change the values within the path.
+```
+.PathParameter("id", "value")
+.PathParameter(pathDictionary)
+
+e.g., a path /api/v1/company/{id}/details => /api/v1/company/317/details.
+```
 Most, if not all HTTP requests have a header attached. These are simple to add, either one by one or in a dictionary:
 ```
 .Header("name", "value")
 .Header(headerDictionary)
 ```
-Certain requests, especially GET requests, can have query parameters appended to the end of the request that allow the user to pass parameters to queries on the server. These can be added individually or as a dictionary.
+Certain requests, especially GET requests, can have query parameters appended to the end of the request that allow the user to pass parameters to queries on the server. These can be added individually or as a dictionary and get added to the requests as query strings.
 ```
-.QueryParameter("key", "value")
-.QueryParameters(queryDictionary)
+.Query("key", "value")
+.Query(queryDictionary)
+```
+We can also add parameters to the request that are not included as part of the query string, such as form parameters.
+```
+.Parameter("key", "value")
+.Parameters(parameterDictionary)
 ```
 
 With a POST, PATCH or PUT we are often in a position where we send a body for the request. We can set this by sending the body as a string, or by passing an object that will be converted to JSON.
@@ -44,5 +56,7 @@ Adding cookies to the request is also easy … as is adding a file to the reques
 .Cookies(cookieDictionary)
 .File(fileName, contentDispositionName, contentType, content)
 ```
-
-... to be completed by 25/02/2019
+The GivenContext is completed by moving to the next step in the fluent chain, which is the WhenContext. We achieve this by simply calling the parameterless method:
+```
+.When()
+```
