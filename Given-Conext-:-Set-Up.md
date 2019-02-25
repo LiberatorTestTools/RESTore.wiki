@@ -1,4 +1,4 @@
-RESTore is based on work done on RestAssured.NET, itself based on the Java tool RestAssured. This version has been continued and enhanced by the Liberator Test Tools team. It is a [fluent](https://en.wikipedia.org/wiki/Fluent_interface) domain specific language, built to resemble the cucumber syntax, which can be used to test HTTP communications.
+RESTore is based on RestAssured.NET, itself based on the Java tool RestAssured. This version has been continued and enhanced by the Liberator Test Tools team. It is a [fluent](https://en.wikipedia.org/wiki/Fluent_interface) domain specific language, built to resemble the cucumber syntax, which can be used to test HTTP communications.
 
 ```
 new RESTore().Given()
