@@ -10,7 +10,7 @@ A name can be applied to the test and can be used to report on the test in the c
 ```
 .Name("name of test")
 ```
-The addition of a proxy, if required to access the endpoint, can be set to use the current AD user o, the test can pass a specific username and password to the proxy server:
+The addition of a proxy, if required to access the endpoint, can be set to use the current AD user or the test can pass a specific username and password to the proxy server:
 
 ```
 .Proxy("https://address.of.proxy.server")
